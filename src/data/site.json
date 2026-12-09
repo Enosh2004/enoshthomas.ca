@@ -1,0 +1,47 @@
+{
+  "name": "Enosh Thomas",
+  "domain": "enoshthomas.ca",
+  "role": "Aspiring security analyst",
+  "headline": "Aspiring security analyst. I build software, then attack it to make it safer.",
+  "context": [
+    "CIS grad from UFV",
+    "Developer intern at LeagueOS",
+    "Building a home SOC lab in Abbotsford, BC"
+  ],
+  "about": [
+    "I'm a Computer Information Systems graduate from the University of the Fraser Valley and a software developer intern at LeagueOS, where I build and test features and ship every change with release evidence.",
+    "I got into security by breaking my own projects: I hashed and encrypted a password vault, then went after it with Hashcat and John the Ripper to see what would hold.",
+    "Now I'm building a home SOC lab with Wazuh, attacking my own machines and hunting for the alerts, on my way to a junior security analyst role."
+  ],
+  "skills": [
+    {
+      "group": "Security",
+      "items": ["Threat modeling", "IAM", "Nmap", "Wireshark", "Burp Suite", "Hashcat", "AES-GCM"]
+    },
+    {
+      "group": "Engineering",
+      "items": ["REST APIs", "Testing", "CI/CD", "Git/GitHub", "Accessibility"]
+    },
+    {
+      "group": "Languages",
+      "items": ["Python", "JavaScript", "Java", "SQL", "Bash", "HTML/CSS"]
+    },
+    {
+      "group": "Platforms",
+      "items": ["AWS", "Linux", "ROS 2", "SQLite", "Hugging Face"]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "CompTIA Security+",
+      "status": "In progress"
+    }
+  ],
+  "contact": {
+    "invitation": "Hiring for a junior security analyst or SOC role? I'd like to hear from you.",
+    "email": "enosh.thomas.vpz@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/enod238",
+    "github": "https://github.com/Enosh2004"
+  },
+  "resume": "/Enosh-Thomas-Resume.pdf"
+}

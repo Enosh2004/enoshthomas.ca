@@ -1,0 +1,76 @@
+/*
+ * Design tokens: the only place colours, fonts, spacing, radii and the type
+ * scale are defined. Everything else refers to these custom properties.
+ * Look: brass on charcoal.
+ */
+:root {
+  /* Colour */
+  --color-bg: #111214;
+  --color-surface: rgba(255, 255, 255, 0.04);
+  --color-surface-strong: rgba(17, 18, 20, 0.72); /* frosted menu over content */
+  --color-surface-solid: #16171a; /* dropdowns, where a nested blur can't render */
+  --color-border: rgba(255, 255, 255, 0.07);
+  --color-border-strong: rgba(255, 255, 255, 0.14);
+  --color-text: #ece8e1;
+  --color-text-muted: #a9a49b;
+  --color-brass: #c8893a;
+  --color-brass-light: #e0b072;
+  --color-brass-tint: rgba(200, 137, 58, 0.14);
+  --color-brass-glow: rgba(200, 137, 58, 0.28);
+  --color-on-brass: #111214;
+  --color-alert: #d9776f;
+  --color-alert-tint: rgba(217, 119, 111, 0.14);
+  --color-focus: #e0b072;
+
+  /* Type */
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --text-xs: 0.75rem;   /* 12px: tiny labels */
+  --text-sm: 0.875rem;  /* 14px: menu, tags, markers */
+  --text-base: 1rem;    /* 16px: body */
+  --text-md: 1.125rem;  /* 18px: lead copy */
+  --text-lg: 1.375rem;  /* 22px: card titles */
+  --text-xl: 1.75rem;   /* 28px: section headings */
+  --text-2xl: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem); /* hero name */
+
+  --leading-tight: 1.15;
+  --leading-normal: 1.6;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Spacing (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --section-gap: clamp(4rem, 3rem + 5vw, 8rem);
+
+  /* Layout */
+  --content-width: 72rem;
+  --prose-width: 42rem;
+  --menu-height: 3.5rem;
+  --menu-offset: var(--space-4);
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-slow: 600ms;
+
+  /* Effects */
+  --blur-frost: 14px;
+  --shadow-lift: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
