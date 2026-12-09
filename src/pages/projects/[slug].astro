@@ -1,0 +1,180 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { getProjects } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(i + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, tags, tech, links, cover, coverAlt } = project.data;
+---
+
+<Base title={`${title} | Enosh Thomas`} description={summary}>
+  <article class="container project-page">
+    <a class="back" href="/#projects">~/projects</a>
+
+    <header class="project-header">
+      <ul class="tag-list" role="list" aria-label="Topics">
+        {tags.map((t) => <li class="tag">{t}</li>)}
+      </ul>
+      <h1 class="project-title">{title}</h1>
+      <p class="project-summary">{summary}</p>
+    </header>
+
+    {
+      cover && (
+        <Image class="project-cover" src={cover} alt={coverAlt ?? ''} widths={[640, 1024, 1440]} sizes="(max-width: 72rem) 100vw, 72rem" />
+      )
+    }
+
+    <div class="project-layout">
+      <div class="prose">
+        <Content />
+      </div>
+
+      <aside class="project-meta" aria-label="Project details">
+        <h2 class="meta-title">Tech</h2>
+        <ul class="tag-list" role="list">
+          {tech.map((t) => <li class="tag tag-plain">{t}</li>)}
+        </ul>
+
+        {
+          (links.repo || links.demo) && (
+            <>
+              <h2 class="meta-title">Links</h2>
+              <ul class="meta-links" role="list">
+                {links.repo && (
+                  <li>
+                    <a href={links.repo} rel="noopener">Source code on GitHub</a>
+                  </li>
+                )}
+                {links.demo && (
+                  <li>
+                    <a href={links.demo} rel="noopener">Live demo</a>
+                  </li>
+                )}
+              </ul>
+            </>
+          )
+        }
+      </aside>
+    </div>
+
+    {
+      next.id !== project.id && (
+        <nav class="next" aria-label="Next project">
+          <span class="muted mono">Next project</span>
+          <a href={`/projects/${next.id}`}>{next.data.title}</a>
+        </nav>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .project-page {
+    padding-top: calc(var(--menu-height) + var(--menu-offset) * 2 + var(--space-6));
+    padding-bottom: var(--section-gap);
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: var(--space-6);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .project-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 48rem;
+    margin-bottom: var(--space-7);
+  }
+
+  .project-title {
+    font-size: var(--text-2xl);
+  }
+
+  .project-summary {
+    font-size: var(--text-md);
+    color: var(--color-text-muted);
+  }
+
+  .project-cover {
+    width: 100%;
+    height: auto;
+    margin-bottom: var(--space-7);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+  }
+
+  .project-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .project-meta {
+    position: sticky;
+    top: calc(var(--menu-height) + var(--menu-offset) * 2 + var(--space-4));
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .meta-title {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  .meta-title + * {
+    margin-bottom: var(--space-3);
+  }
+
+  .meta-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .next {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .next a {
+    font-size: var(--text-lg);
+  }
+
+  @media (max-width: 52rem) {
+    .project-layout {
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    .project-meta {
+      position: static;
+      order: -1;
+    }
+  }
+</style>

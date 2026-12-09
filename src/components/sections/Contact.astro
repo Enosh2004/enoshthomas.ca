@@ -1,0 +1,73 @@
+---
+import { site } from '../../data/site';
+
+const { email, linkedin, github, invitation } = site.contact;
+const rows = [
+  { label: 'email', text: email, href: `mailto:${email}` },
+  { label: 'linkedin', text: linkedin.replace(/^https?:\/\/(www\.)?/, ''), href: linkedin },
+  { label: 'github', text: github.replace(/^https?:\/\//, ''), href: github },
+];
+---
+
+<section id="contact" class="section container" aria-labelledby="contact-title" data-reveal>
+  <span class="section-marker">// CONTACT</span>
+  <h2 id="contact-title" class="section-title">Contact</h2>
+  <p class="contact-invite">{invitation}</p>
+  <dl class="contact-list">
+    {
+      rows.map((r) => (
+        <div class="contact-row">
+          <dt>{r.label}</dt>
+          <dd>
+            <a href={r.href} rel={r.label === 'email' ? undefined : 'me noopener'}>
+              {r.text}
+            </a>
+          </dd>
+        </div>
+      ))
+    }
+    <div class="contact-row">
+      <dt>résumé</dt>
+      <dd>
+        <a href={site.resume} download>Download PDF</a>
+      </dd>
+    </div>
+  </dl>
+</section>
+
+<style>
+  .contact-invite {
+    max-width: 36ch;
+    margin-bottom: var(--space-6);
+    font-size: var(--text-lg);
+  }
+
+  .contact-list {
+    display: flex;
+    flex-direction: column;
+    max-width: 40rem;
+  }
+
+  .contact-row {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .contact-row:last-child {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  dt {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+</style>

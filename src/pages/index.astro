@@ -1,73 +1,20 @@
 ---
-/*
- * Phase 2 shell: the hero text and an empty marker for each section, so the
- * layout, glow, menu and fade-ins can be checked. Phase 3 fills the sections.
- */
 import Base from '../layouts/Base.astro';
-import { site } from '../data/site';
-import { getExperience, getLabLog, getLabProjects, getProjects } from '../lib/content';
-
-// Load every collection so a content mistake fails the build. Phase 3 renders these.
-await Promise.all([getProjects(), getLabProjects(), getLabLog(), getExperience()]);
-
-const sections = [
-  { id: 'about', marker: '// ABOUT', title: 'About' },
-  { id: 'projects', marker: '// PROJECTS', title: 'Projects' },
-  { id: 'lab', marker: '// LAB', title: 'Lab / In progress' },
-  { id: 'experience', marker: '// EXPERIENCE', title: 'Experience' },
-  { id: 'skills', marker: '// SKILLS', title: 'Skills' },
-  { id: 'certifications', marker: '// CERTIFICATIONS', title: 'Certifications' },
-  { id: 'contact', marker: '// CONTACT', title: 'Contact' },
-];
+import Hero from '../components/Hero.astro';
+import About from '../components/sections/About.astro';
+import Projects from '../components/sections/Projects.astro';
+import Lab from '../components/sections/Lab.astro';
+import Experience from '../components/sections/Experience.astro';
+import Skills from '../components/sections/Skills.astro';
+import Contact from '../components/sections/Contact.astro';
 ---
 
 <Base>
-  <section class="hero container" aria-labelledby="hero-name">
-    <p class="section-marker">$ whoami</p>
-    <h1 id="hero-name" class="hero-name">{site.name}</h1>
-    <p class="hero-headline">{site.headline}</p>
-    <p class="hero-context muted">{site.context.join(' · ')}</p>
-  </section>
-
-  {
-    sections.map((s) => (
-      <section id={s.id} class="section container placeholder" aria-labelledby={`${s.id}-title`} data-reveal>
-        <span class="section-marker">{s.marker}</span>
-        <h2 id={`${s.id}-title`} class="section-title">
-          {s.title}
-        </h2>
-      </section>
-    ))
-  }
+  <Hero />
+  <About />
+  <Projects />
+  <Lab />
+  <Experience />
+  <Skills />
+  <Contact />
 </Base>
-
-<style>
-  .hero {
-    min-height: 100vh;
-    min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-top: calc(var(--menu-height) + var(--menu-offset));
-  }
-
-  .hero-name {
-    font-size: var(--text-2xl);
-    margin-bottom: var(--space-4);
-  }
-
-  .hero-headline {
-    max-width: 36ch;
-    font-size: var(--text-md);
-    margin-bottom: var(--space-4);
-  }
-
-  .hero-context {
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-  }
-
-  .placeholder {
-    min-height: 50vh;
-  }
-</style>

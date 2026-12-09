@@ -1,0 +1,111 @@
+---
+import { getProjects } from '../../lib/content';
+
+const projects = await getProjects();
+---
+
+<section id="projects" class="section container" aria-labelledby="projects-title" data-reveal>
+  <span class="section-marker">// PROJECTS</span>
+  <h2 id="projects-title" class="section-title">Projects</h2>
+  <ul class="project-grid" role="list">
+    {
+      projects.map((p) => (
+        <li class:list={['card', 'project-card', { featured: p.data.featured }]}>
+          {p.data.featured && <span class="status">Featured</span>}
+          <h3 class="project-title">
+            <a href={`/projects/${p.id}`}>{p.data.title}</a>
+          </h3>
+          <p class="project-summary">{p.data.summary}</p>
+          <ul class="tag-list" role="list" aria-label="Topics">
+            {p.data.tags.map((t) => (
+              <li class="tag">{t}</li>
+            ))}
+          </ul>
+          <p class="project-tech">{p.data.tech.join(' / ')}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    transition:
+      transform var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast),
+      box-shadow var(--duration-fast);
+  }
+
+  .project-card.featured {
+    grid-column: 1 / -1;
+  }
+
+  .project-card:hover,
+  .project-card:focus-within {
+    transform: translateY(-3px);
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .project-title {
+    font-size: var(--text-lg);
+  }
+
+  .featured .project-title {
+    font-size: var(--text-xl);
+  }
+
+  .project-title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  /* The whole card is the link's click target. */
+  .project-title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  .project-title a:focus-visible {
+    outline: none;
+  }
+
+  .project-title a:focus-visible::after {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  .project-card:hover .project-title a {
+    color: var(--color-brass-light);
+  }
+
+  .project-summary {
+    max-width: 60ch;
+    color: var(--color-text-muted);
+  }
+
+  .project-tech {
+    margin-top: auto;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  @media (max-width: 52rem) {
+    .project-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+import { site } from '../../data/site';
+---
+
+<section id="about" class="section container" aria-labelledby="about-title" data-reveal>
+  <span class="section-marker">// ABOUT</span>
+  <h2 id="about-title" class="section-title">About</h2>
+  <div class="about-text">
+    {site.about.map((p) => <p>{p}</p>)}
+  </div>
+</section>
+
+<style>
+  .about-text {
+    max-width: var(--prose-width);
+    font-size: var(--text-md);
+  }
+
+  .about-text p + p {
+    margin-top: var(--space-4);
+  }
+</style>

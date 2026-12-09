@@ -14,12 +14,14 @@ Chain several AI services into one simple workflow without letting bad input rea
 
 ## What I built
 
-A Streamlit web app that connects three services: Hugging Face BLIP captions an uploaded image, Google Translate translates the caption, and gTTS reads it aloud, all in under 10 seconds.
+A Streamlit app that integrates 3 external services through Python APIs: image captioning with Hugging Face BLIP, translation and text-to-speech. It returns results in under 10 seconds.
 
 ## How I tested and hardened it
 
-Caching, input validation and file-size limits stop bad uploads before they reach the models and keep the app responsive.
+Response caching, input validation and file-size limits keep the app reliable and stop bad uploads before they reach the models. I also documented the architecture for maintenance.
 
+<!--
 ## What I learned
 
-<!-- Enosh: add what you learned. -->
+Enosh: write what you learned, then remove these comment markers.
+-->

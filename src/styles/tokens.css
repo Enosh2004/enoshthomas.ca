@@ -22,6 +22,17 @@
   --color-alert-tint: rgba(217, 119, 111, 0.14);
   --color-focus: #e0b072;
 
+  /* Desk-scene illustration (v1 placeholder) */
+  --scene-screen: #0b0c0e;
+  --scene-frame: #1e1f23;
+  --scene-desk: #1b1c20;
+  --scene-desk-edge: #2a2b30;
+  --scene-figure: #17181c;
+  --scene-chair: #1f2024;
+  --scene-rim: rgba(224, 176, 114, 0.4);
+  --scene-text: rgba(224, 176, 114, 0.6);
+  --scene-text-dim: rgba(236, 232, 225, 0.32);
+
   /* Type */
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;

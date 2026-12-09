@@ -1,0 +1,77 @@
+---
+import { site } from '../../data/site';
+---
+
+<section id="skills" class="section container" aria-labelledby="skills-title" data-reveal>
+  <span class="section-marker">// SKILLS</span>
+  <h2 id="skills-title" class="section-title">Skills</h2>
+  <div class="skill-groups">
+    {
+      site.skills.map((g) => (
+        <div class="skill-group">
+          <h3 class="skill-group-title">{g.group}</h3>
+          <ul class="tag-list" role="list">
+            {g.items.map((item) => (
+              <li class="tag tag-plain">{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+
+  <div id="certifications" class="certs" aria-labelledby="certs-title">
+    <span class="section-marker">// CERTIFICATIONS</span>
+    <h2 id="certs-title" class="visually-hidden">Certifications</h2>
+    <ul class="cert-list" role="list">
+      {
+        site.certifications.map((c) => (
+          <li class="card cert">
+            <span class="cert-name">{c.name}</span>
+            <span class:list={['status', { 'status-muted': c.status === 'In progress' }]}>
+              {c.status}
+              {c.date && ` · ${c.date}`}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .skill-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-6);
+  }
+
+  .skill-group-title {
+    margin-bottom: var(--space-3);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  .certs {
+    margin-top: var(--space-8);
+  }
+
+  .cert-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .cert {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .cert-name {
+    font-weight: var(--weight-medium);
+  }
+</style>

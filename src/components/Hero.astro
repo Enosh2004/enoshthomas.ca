@@ -1,0 +1,67 @@
+---
+import { site } from '../data/site';
+import DeskScene from './DeskScene.astro';
+---
+
+<section class="hero container" aria-labelledby="hero-name">
+  <div class="hero-text">
+    <p class="section-marker">$ whoami</p>
+    <h1 id="hero-name" class="hero-name">{site.name}</h1>
+    <p class="hero-headline">{site.headline}</p>
+    <p class="hero-context">{site.context.join(' · ')}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href={site.resume} download>
+        Résumé<span class="visually-hidden"> (PDF download)</span>
+      </a>
+      <a class="btn btn-outline" href="#contact">Let's talk</a>
+    </div>
+  </div>
+  <div class="hero-scene">
+    <DeskScene />
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: var(--space-7);
+    min-height: min(100svh, 52rem);
+    padding-top: calc(var(--menu-height) + var(--menu-offset) * 2 + var(--space-5));
+    padding-bottom: 0;
+  }
+
+  .hero-name {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-headline {
+    max-width: 36ch;
+    font-size: var(--text-md);
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-context {
+    max-width: 44ch;
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 52rem) {
+    .hero {
+      grid-template-columns: 1fr;
+      min-height: auto;
+      gap: var(--space-6);
+    }
+  }
+</style>

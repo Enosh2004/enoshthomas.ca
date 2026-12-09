@@ -1,0 +1,231 @@
+---
+import { render } from 'astro:content';
+import { getLabLog, getLabProjects } from '../../lib/content';
+import { isoDate } from '../../lib/format';
+
+const labProjects = await getLabProjects();
+const log = await getLabLog();
+
+const building = labProjects.filter((p) => p.data.status === 'Building');
+const nextUp = labProjects.filter((p) => p.data.status === 'Next up');
+const done = labProjects.filter((p) => p.data.status === 'Done');
+
+// Each Building project with its own log entries (newest first) rendered to HTML.
+const active = await Promise.all(
+  building.map(async (project) => {
+    const entries = log.filter((e) => e.data.project.id === project.id);
+    const rendered = await Promise.all(
+      entries.map(async (e) => ({ entry: e, Content: (await render(e)).Content })),
+    );
+    return { project, entries: rendered };
+  }),
+);
+---
+
+<section id="lab" class="section container" aria-labelledby="lab-title" data-reveal>
+  <span class="section-marker">// LAB</span>
+  <h2 id="lab-title" class="section-title">Lab / In progress</h2>
+
+  <div class="lab-grid">
+    {
+      active.map(({ project, entries }) => (
+        <article class="card lab-main" aria-labelledby={`lab-${project.id}`}>
+          <header class="lab-head">
+            <h3 id={`lab-${project.id}`}>{project.data.title}</h3>
+            <span class="status">{project.data.status}</span>
+          </header>
+          <p class="muted">{project.data.summary}</p>
+
+          {entries.length > 0 ? (
+            <>
+              <h4 class="lab-sub">Log</h4>
+              <ol class="lab-log" role="list">
+                {entries.map(({ entry, Content }) => (
+                  <li class={`log-entry level-${entry.data.level}`}>
+                    <time datetime={isoDate(entry.data.date)}>{isoDate(entry.data.date)}</time>
+                    <span class="log-level">[{entry.data.level}]</span>
+                    <div>
+                      <p class="log-status">{entry.data.status}</p>
+                      <div class="log-note">
+                        <Content />
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </>
+          ) : (
+            project.data.checklist.length > 0 && (
+              <>
+                <h4 class="lab-sub">Planned setup</h4>
+                <ul class="lab-checklist" role="list">
+                  {project.data.checklist.map((step) => (
+                    <li>
+                      <span aria-hidden="true">[ ]</span> {step}
+                      <span class="visually-hidden"> (not done yet)</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )
+          )}
+        </article>
+      ))
+    }
+
+    {
+      nextUp.length > 0 && (
+        <div class="lab-side">
+          <h3 class="lab-side-title">Next up</h3>
+          <ul class="lab-next" role="list">
+            {nextUp.map((p) => (
+              <li class="card lab-next-item">
+                <h4>{p.data.title}</h4>
+                <p class="muted">{p.data.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+
+  {
+    done.length > 0 && (
+      <div class="lab-done">
+        <h3 class="lab-side-title">Done</h3>
+        <ul class="lab-next" role="list">
+          {done.map((p) => (
+            <li class="card lab-next-item">
+              <h4>
+                {p.data.title} <span class="status status-muted">Done</span>
+              </h4>
+              <p class="muted">{p.data.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  .lab-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  .lab-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .lab-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .lab-head h3 {
+    font-size: var(--text-lg);
+  }
+
+  .lab-sub,
+  .lab-side-title {
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  .lab-side-title {
+    margin: 0 0 var(--space-3);
+  }
+
+  .lab-checklist,
+  .lab-log {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .lab-checklist span[aria-hidden] {
+    color: var(--color-brass-light);
+  }
+
+  .log-entry {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    gap: var(--space-3);
+    align-items: baseline;
+  }
+
+  .log-entry time {
+    color: var(--color-text-muted);
+  }
+
+  .log-level {
+    color: var(--color-brass-light);
+  }
+
+  .level-pending .log-level {
+    color: var(--color-text-muted);
+  }
+
+  .level-alert .log-level {
+    color: var(--color-alert);
+  }
+
+  .log-status {
+    color: var(--color-text);
+  }
+
+  .log-note {
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-family: var(--font-sans);
+  }
+
+  .lab-next {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .lab-next-item {
+    padding: var(--space-5);
+  }
+
+  .lab-next-item h4 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+    font-size: var(--text-base);
+  }
+
+  .lab-done {
+    margin-top: var(--space-6);
+  }
+
+  @media (max-width: 52rem) {
+    .lab-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .log-entry {
+      grid-template-columns: auto 1fr;
+    }
+
+    .log-entry > div {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

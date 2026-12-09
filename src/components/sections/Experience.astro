@@ -1,0 +1,98 @@
+---
+import { getExperience } from '../../lib/content';
+import { formatRange } from '../../lib/format';
+
+const roles = await getExperience();
+---
+
+<section id="experience" class="section container" aria-labelledby="experience-title" data-reveal>
+  <span class="section-marker">// EXPERIENCE</span>
+  <h2 id="experience-title" class="section-title">Experience</h2>
+  <ol class="timeline" role="list">
+    {
+      roles.map((r) => (
+        <li class="role">
+          <p class="role-dates">{formatRange(r.data.start, r.data.end)}</p>
+          <div>
+            <h3 class="role-title">
+              {r.data.title}, <span class="role-company">{r.data.company}</span>
+            </h3>
+            {r.data.location && <p class="role-location">{r.data.location}</p>}
+            {r.data.bullets.length > 0 ? (
+              <ul class="role-bullets">
+                {r.data.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+            ) : (
+              <p class="role-summary">{r.data.summary}</p>
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    max-width: 56rem;
+  }
+
+  .role {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .role-dates,
+  .role-location {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .role-title {
+    font-size: var(--text-md);
+    font-weight: var(--weight-semibold);
+  }
+
+  .role-company {
+    color: var(--color-brass-light);
+  }
+
+  .role-location {
+    margin-top: var(--space-1);
+  }
+
+  .role-bullets {
+    margin-top: var(--space-3);
+    padding-left: var(--space-5);
+    color: var(--color-text-muted);
+  }
+
+  .role-bullets li + li {
+    margin-top: var(--space-2);
+  }
+
+  .role-bullets li::marker {
+    color: var(--color-brass);
+  }
+
+  .role-summary {
+    margin-top: var(--space-3);
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 52rem) {
+    .role {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+  }
+</style>
