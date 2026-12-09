@@ -23,6 +23,9 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# private planning docs and raw source assets (kept local; not published)
+# private planning docs and raw source assets (kept local; not published).
+# assets-src/ holds the avatar files and the resume PDF (which has the phone
+# number); only its CREDITS.md (Phase 5) is committed.
 docs/
-assets/
+assets-src/*
+!assets-src/CREDITS.md
