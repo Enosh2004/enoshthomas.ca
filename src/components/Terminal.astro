@@ -6,7 +6,7 @@
  */
 ---
 
-<aside
+<div
   id="terminal"
   class="terminal"
   role="dialog"
@@ -17,8 +17,8 @@
 >
   <div class="terminal-bar">
     <h2 id="terminal-title" class="terminal-title">enosh@portfolio: ~</h2>
-    <button class="terminal-close" type="button" data-terminal-close aria-label="Close terminal">
-      <span aria-hidden="true">esc</span>
+    <button class="terminal-close" type="button" data-terminal-close>
+      esc<span class="visually-hidden"> (close terminal)</span>
     </button>
   </div>
   <div class="terminal-output" role="log" aria-live="polite" data-terminal-output></div>
@@ -36,7 +36,7 @@
       data-terminal-input
     />
   </form>
-</aside>
+</div>
 
 <script>
   type Segment = string | { text: string; href: string; download?: boolean };

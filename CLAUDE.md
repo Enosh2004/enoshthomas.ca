@@ -16,7 +16,7 @@ The design doc wins. It deliberately specifies things the skill calls generic de
 ## Security constraints (the site's CSP depends on these)
 
 - No inline scripts or styles, and no `style=` attributes. `astro.config.mjs` sets `inlineStylesheets: 'never'` and `assetsInlineLimit: 0` so everything ships as files.
-- No third-party scripts, fonts, trackers or CDNs. Fonts are self-hosted via `@fontsource`.
+- No third-party scripts, fonts, trackers or CDNs. Fonts are self-hosted: IBM Plex Sans 400/600 and Mono 400/500, Latin WOFF2 from `@fontsource`, declared in `src/styles/fonts.css`. Add a weight there before using it.
 - The phone number must never appear on the site.
 
 ## Commands

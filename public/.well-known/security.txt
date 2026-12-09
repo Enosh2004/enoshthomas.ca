@@ -1,0 +1,6 @@
+# Security contact for enoshthomas.ca (RFC 9116).
+# Found a problem with this site? I'd be glad to hear about it.
+Contact: mailto:enosh.thomas.vpz@gmail.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://enoshthomas.ca/.well-known/security.txt

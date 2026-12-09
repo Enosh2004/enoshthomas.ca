@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Not found | Enosh Thomas" description="This page doesn't exist.">
+  <section class="container not-found">
+    <p class="section-marker">$ cd ~/missing-page</p>
+    <h1>No such file or directory</h1>
+    <p class="muted">The page you asked for doesn't exist. It may have moved, or the link may have a typo.</p>
+    <a class="btn btn-primary" href="/">Go to the homepage</a>
+  </section>
+</Base>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--space-4);
+    min-height: 80vh;
+    padding-top: calc(var(--menu-height) + var(--menu-offset) * 2);
+  }
+
+  h1 {
+    font-size: var(--text-2xl);
+  }
+</style>

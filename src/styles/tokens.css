@@ -33,7 +33,8 @@
   --scene-text: rgba(224, 176, 114, 0.6);
   --scene-text-dim: rgba(236, 232, 225, 0.32);
 
-  /* Type */
+  /* Type: IBM Plex Sans for headings and body, IBM Plex Mono for menu,
+     markers, labels, terminal and code. Self-hosted; see global.css. */
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
@@ -48,9 +49,9 @@
   --leading-tight: 1.15;
   --leading-normal: 1.6;
 
-  --weight-regular: 400;
-  --weight-medium: 500;
-  --weight-semibold: 600;
+  --weight-regular: 400;  /* Sans and Mono */
+  --weight-medium: 500;   /* Mono only: menu, markers, labels */
+  --weight-semibold: 600; /* Sans only: headings */
 
   /* Spacing (4px base) */
   --space-1: 0.25rem;
