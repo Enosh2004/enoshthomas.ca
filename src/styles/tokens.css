@@ -69,7 +69,8 @@
   --content-width: 72rem;
   --prose-width: 42rem;
   --menu-height: 3.5rem;
-  --menu-offset: var(--space-4);
+  --menu-offset: var(--space-6);
+  --menu-width: 82rem;
 
   /* Shape */
   --radius-sm: 6px;
@@ -85,4 +86,10 @@
   /* Effects */
   --blur-frost: 14px;
   --shadow-lift: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 52rem) {
+  :root {
+    --menu-offset: var(--space-4);
+  }
 }
