@@ -70,6 +70,21 @@ A short note on what happened.
 | Colours, fonts, spacing | `src/styles/tokens.css` |
 | Résumé download | `public/Enosh-Thomas-Resume.pdf` (keep the phone number off it) |
 | Security contact | `public/.well-known/security.txt` (renew `Expires` before 2027-12-01) |
+| The 3D desk scene | `src/scripts/desk-scene/` (see below) |
+
+## The 3D desk scene
+
+The homepage scene is a Three.js island in `src/scripts/desk-scene/`: the avatar (`public/models/desk/`, posed seated in code from its rig), the desk and props built from simple shapes, and canvas-drawn monitor screens. It loads only after the page has settled, on screens wider than 52rem with a GPU and motion allowed. Everyone else, and everyone while it loads, sees a still render with the same links.
+
+After changing the scene, re-render the still, the menu-bar avatar and the link positions over the still:
+
+```sh
+npm run dev                              # in another terminal
+npx playwright-core install chromium     # once
+DEV_URL=http://localhost:4321 npm run render:scene
+```
+
+Add `?force-3d` to the URL to run the live scene on a machine without a GPU (it will be slow there; that's why it's off by default).
 
 ## Security
 

@@ -18,6 +18,8 @@ The design doc wins. It deliberately specifies things the skill calls generic de
 - No inline scripts or styles, and no `style=` attributes. `astro.config.mjs` sets `inlineStylesheets: 'never'` and `assetsInlineLimit: 0` so everything ships as files.
 - No third-party scripts, fonts, trackers or CDNs. Fonts are self-hosted: IBM Plex Sans 400/600 and Mono 400/500, Latin WOFF2 from `@fontsource`, declared in `src/styles/fonts.css`. Add a weight there before using it.
 - The phone number must never appear on the site.
+- The 3D model is quantized, not Draco/Meshopt, so the CSP needs no `'wasm-unsafe-eval'`; its textures are separate files, so no `blob:`. Keep it that way, and don't create Workers (Trusted Types blocks them).
+- After changing the scene, run `npm run render:scene` so the still, the menu avatar and `src/styles/scene-hotspots.css` match it.
 
 ## Commands
 

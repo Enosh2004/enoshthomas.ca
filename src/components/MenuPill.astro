@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { site } from '../data/site';
+import avatar from '../assets/scene/avatar.png';
 
 const links = [
   { id: 'about', label: '~/about' },
@@ -13,8 +15,7 @@ const links = [
 <header class="menu-wrap">
   <nav class="menu" aria-label="Main">
     <a class="brand" href="/#top">
-      <!-- Placeholder until the Phase 5 head-and-shoulders render replaces it. -->
-      <span class="avatar" aria-hidden="true">ET</span>
+      <Image class="avatar" src={avatar} alt="" width={36} height={36} densities={[1, 2, 3]} format="webp" loading="eager" />
       <span class="brand-name">{site.domain}</span>
     </a>
 
@@ -145,18 +146,13 @@ const links = [
     border-radius: var(--radius-pill);
   }
 
-  .avatar {
-    display: grid;
-    place-items: center;
+  .brand :global(.avatar) {
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 50%;
     background: var(--color-brass-tint);
     border: 1px solid var(--color-border-strong);
-    color: var(--color-brass-light);
-    font-size: var(--text-xs);
-    font-weight: var(--weight-medium);
-    letter-spacing: 0.04em;
+    object-fit: cover;
   }
 
   .menu-links {
