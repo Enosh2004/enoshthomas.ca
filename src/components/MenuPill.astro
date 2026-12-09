@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { site } from '../data/site';
-// Head crop of assets-src/avatar_front.png with the background removed.
+// Head-and-shoulders crop of assets-src/avatar_front.png, background removed.
 import avatar from '../assets/avatar.png';
 
 const links = [
@@ -16,7 +16,7 @@ const links = [
 <header class="menu-wrap">
   <nav class="menu" aria-label="Main">
     <a class="brand" href="/#top">
-      <Image class="avatar" src={avatar} alt="" width={44} height={44} densities={[1, 2, 3]} format="webp" loading="eager" />
+      <Image class="avatar" src={avatar} alt="" width={56} height={56} densities={[1, 2, 3]} format="webp" loading="eager" />
       <span class="brand-name">{site.domain}</span>
     </a>
 
@@ -147,13 +147,14 @@ const links = [
     border-radius: var(--radius-pill);
   }
 
+  /* A head-and-shoulders cutout standing on the bottom edge of the pill. */
   .brand :global(.avatar) {
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 50%;
-    background: var(--color-brass-tint);
-    border: 1px solid var(--color-border-strong);
-    object-fit: cover;
+    width: var(--menu-height);
+    height: var(--menu-height);
+    margin-block: calc(-1 * var(--space-2));
+    object-fit: contain;
+    object-position: bottom;
+    mask-image: linear-gradient(to bottom, var(--color-bg) 82%, transparent);
   }
 
   .menu-links {
