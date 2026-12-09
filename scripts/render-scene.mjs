@@ -1,18 +1,16 @@
-// Renders the desk scene's still image, the menu-bar avatar and the link
-// positions over the still, from the live Three.js scene.
+// Renders the desk scene's still image and the link positions over the
+// still, from the live Three.js scene.
 //
 //   npm run dev                       (in another terminal)
 //   npx playwright-core install chromium   (once)
 //   npm run render:scene
 //
-// Writes src/assets/scene/desk-scene.png, src/assets/scene/avatar.png and
-// src/styles/scene-hotspots.css. Re-run it after changing the scene.
+// Writes src/assets/scene/desk-scene.png and src/styles/scene-hotspots.css. Re-run it after changing the scene.
 import { chromium } from 'playwright-core';
 import { writeFile } from 'node:fs/promises';
 
 const BASE = process.env.DEV_URL ?? 'http://localhost:4321';
 const SCENE = { width: 960, height: 660, pixelRatio: 2 }; // 16:11, like .scene-frame
-const AVATAR = { width: 192, height: 192, pixelRatio: 1 };
 const FREEZE_AT = 3.2; // seconds into the loop: all three screens have text
 
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -38,12 +36,10 @@ async function render({ width, height, pixelRatio }, view) {
 
 const png = (dataUrl) => Buffer.from(dataUrl.split(',')[1], 'base64');
 
-// Render both before writing: writing into src/ makes the dev server reload the page.
+// Render before writing: writing into src/ makes the dev server reload the page.
 const still = await render(SCENE, 'scene');
-const avatar = await render(AVATAR, 'avatar');
 await browser.close();
 await writeFile('src/assets/scene/desk-scene.png', png(still.png));
-await writeFile('src/assets/scene/avatar.png', png(avatar.png));
 
 const pct = (n) => `${n.toFixed(2)}%`;
 const css = [
@@ -56,4 +52,4 @@ const css = [
 ].join('\n');
 await writeFile('src/styles/scene-hotspots.css', css);
 
-console.log('Wrote desk-scene.png, avatar.png and scene-hotspots.css');
+console.log('Wrote desk-scene.png and scene-hotspots.css');

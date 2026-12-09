@@ -76,7 +76,7 @@ A short note on what happened.
 
 The homepage scene is a Three.js island in `src/scripts/desk-scene/`: the avatar (`public/models/desk/`, posed seated in code from its rig), the desk and props built from simple shapes, and canvas-drawn monitor screens. It loads only after the page has settled, on screens wider than 52rem with a GPU and motion allowed. Everyone else, and everyone while it loads, sees a still render with the same links.
 
-After changing the scene, re-render the still, the menu-bar avatar and the link positions over the still:
+After changing the scene, re-render the still and the link positions over the still:
 
 ```sh
 npm run dev                              # in another terminal
